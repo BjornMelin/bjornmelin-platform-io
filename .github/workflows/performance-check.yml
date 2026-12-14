@@ -48,7 +48,7 @@ jobs:
 
       - name: Run Lighthouse CI
         id: lighthouse
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           uploadArtifacts: true
           temporaryPublicStorage: true
@@ -163,7 +163,7 @@ jobs:
 
       - name: Post Lighthouse sticky comment
         if: steps.lighthouse-comment.outputs.should_comment == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: lighthouse-report
           message: ${{ steps.lighthouse-comment.outputs.comment_body }}
